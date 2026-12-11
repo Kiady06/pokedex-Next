@@ -8,7 +8,7 @@ type Props = {
 
 export default function PokemonCard({ pokemon, id }: Props) {
   return (
-     <li key={id}>
+     <li>
         <span>{pokemon.name}</span>
         <span>{id}</span>
         <Image
