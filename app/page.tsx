@@ -1,4 +1,5 @@
-import { getPokemons } from "@/lib/Pokemon";
+import PokemonCard from "@/components/PokemonCard";
+import { getPokemons } from "@/lib/pokemon";
 
 export default async function Home() {
   const pokemons = await getPokemons();
@@ -6,11 +7,13 @@ export default async function Home() {
   return (
   <main>
     <h1>Pokedex</h1>
-    <ul>
-      {pokemons.map((pokemon) => (
-      <li key={pokemon.name}>{pokemon.name}</li>
-      ))}
-    </ul>
+   {pokemons.map((pokemon, index) => (
+  <PokemonCard
+    key= {index + 1}
+    pokemon={pokemon}
+    id={index + 1}
+  />
+))}
   </main>
 );
 }
