@@ -1,18 +1,13 @@
-type Pokemon =  {
-    name: string;
-    url: string;
-}
+import { getPokemons } from "@/lib/Pokemon";
 
 export default async function Home() {
-  const response = await fetch('https://pokeapi.co/api/v2/pokemon?limit=100');
-  const data = await response.json();
+  const pokemons = await getPokemons();
 
-  console.log(data);
   return (
   <main>
     <h1>Pokedex</h1>
     <ul>
-      {data.results.map((pokemon:Pokemon) => (
+      {pokemons.map((pokemon) => (
       <li key={pokemon.name}>{pokemon.name}</li>
       ))}
     </ul>
