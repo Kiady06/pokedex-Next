@@ -4,6 +4,7 @@ export type Pokemon =  {
 }
 
 export async function getPokemons(): Promise<Pokemon[]> {
+    "use cache";
     const response = await fetch('https://pokeapi.co/api/v2/pokemon?limit=100');
     const data = await response.json();
 
