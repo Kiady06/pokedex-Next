@@ -24,8 +24,6 @@ export function getPokemonId(pokemon:Pokemon) : number {
 }
 
 export async function getPokemon(name: string): Promise<PokemonDetails | null> {
-  "use cache";
-
   const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
 
   if (!response.ok) {
