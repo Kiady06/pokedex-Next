@@ -10,6 +10,6 @@ export async function getPokemons(): Promise<Pokemon[]> {
     return data.results;
 }
 
-export function getPokenonId(pokemon:Pokemon) : number {
+export function getPokemonId(pokemon:Pokemon) : number {
     return Number(pokemon.url.split("/")[6]);
 }

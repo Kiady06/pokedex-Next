@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getPokenonId, Pokemon } from "@/lib/pokemon";
+import { getPokemonId, Pokemon } from "@/lib/pokemon";
 import PokemonCard from "@/components/PokemonCard";
 import SearchBar from "@/components/SearchBar";
 
@@ -24,8 +24,8 @@ export default function PokemonList({ pokemons }: Props) {
                     <PokemonCard
                       key={pokemon.name}
                       pokemon={pokemon}
-                      id={getPokenonId(pokemon)}
-                      eager={getPokenonId(pokemon) <= 20}
+                      id={getPokemonId(pokemon)}
+                      eager={getPokemonId(pokemon) <= 20}
                     />
                   ))}
       </ul>
