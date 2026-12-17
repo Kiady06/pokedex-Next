@@ -20,12 +20,12 @@ export default function PokemonList({ pokemons }: Props) {
     <>
       <SearchBar value={search} onChange={setSearch} />
       <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {filtered.map((pokemon) => (
+        {filtered.map((pokemon, index) => (
                     <PokemonCard
                       key={pokemon.name}
                       pokemon={pokemon}
                       id={getPokemonId(pokemon)}
-                      eager={getPokemonId(pokemon) <= 20}
+                      eager={index < 20}
                     />
                   ))}
       </ul>
