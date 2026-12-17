@@ -12,7 +12,9 @@ type Props = {
 export default function PokemonList({ pokemons }: Props) {
   const [search, setSearch] = useState("");
 
-  const filtered =  pokemons.filter(search.toLowerCase) ;
+  const filtered = pokemons.filter((pokemon) =>
+  pokemon.name.toLowerCase().includes(search.toLowerCase())
+);
 
   return (
     <>
